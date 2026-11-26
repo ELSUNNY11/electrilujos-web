@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "p-0001",
+    "referencia": "GY-G56",
+    "referenciaLimpia": "GYG56",
+    "nombre": "Bombillo H7 24V 70W",
+    "categoriaSlug": "bombilleria",
+    "marca": "",
+    "vehiculo": "pesado",
+    "precioCOP": 67856,
+    "imagen": "/categorias/BOMBILLERIA.jpeg",
+    "disponible": true
+  }
+]
