@@ -122,19 +122,22 @@ function GrillaCategorias({ lista, onElegir }: { lista: Categoria[]; onElegir: (
       {lista.map((c, i) => {
         const n = contarPorCategoria(c.slug);
         return (
-          <li key={c.slug} className="entrar" style={{ animationDelay: `${Math.min(i, 12) * 30}ms` }}>
+          <li key={c.slug}>
             <button
               type="button"
               onClick={() => onElegir(c.slug)}
               className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition hover:-translate-y-1 hover:border-navy hover:shadow-xl focus-visible:outline-4 focus-visible:outline-cian"
             >
-              <div className="relative aspect-square overflow-hidden bg-slate-100">
+              {/* Imagen en flujo normal (no "fill"): siempre ocupa su alto, también en iOS */}
+              <div className="relative block w-full overflow-hidden bg-slate-100">
                 <Image
                   src={c.imagen}
                   alt={c.nombre}
-                  fill
+                  width={1024}
+                  height={1024}
                   sizes="(min-width: 1024px) 300px, (min-width: 768px) 33vw, 50vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
+                  loading={i < 6 ? "eager" : "lazy"}
+                  className="block aspect-square h-auto w-full object-cover transition duration-500 group-hover:scale-105"
                 />
                 {n > 0 && (
                   <span className="absolute top-2 right-2 rounded-full bg-naranja px-2 py-0.5 text-xs font-bold text-white shadow">
@@ -143,11 +146,11 @@ function GrillaCategorias({ lista, onElegir }: { lista: Categoria[]; onElegir: (
                 )}
               </div>
               <div className="flex flex-1 flex-col gap-1 p-3 sm:p-4">
-                <h3 className="font-display text-lg leading-tight font-bold text-navy uppercase sm:text-xl">{c.nombre}</h3>
+                <h3 className="font-display text-sm leading-tight font-bold text-navy uppercase sm:text-xl">{c.nombre}</h3>
                 {(c.marcas.length > 0 || c.nota) && (
                   <p className="line-clamp-2 text-xs text-slate-500 sm:text-sm">{c.nota ?? c.marcas.join(" · ")}</p>
                 )}
-                <span className="mt-auto pt-2 text-sm font-bold text-naranja-600 group-hover:underline">Ver productos →</span>
+                <span className="mt-auto pt-1 text-xs font-bold text-naranja-600 group-hover:underline sm:pt-2 sm:text-sm">Ver productos →</span>
               </div>
             </button>
           </li>
