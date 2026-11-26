@@ -14,6 +14,8 @@ const jsonLd = {
   telephone: "+57 311 3326109",
   image: "/LOGO.jpeg",
   openingHours: "Mo-Su 00:00-23:59",
+  hasMap: NEGOCIO.mapsUrl,
+  geo: { "@type": "GeoCoordinates", latitude: NEGOCIO.geo.lat, longitude: NEGOCIO.geo.lng },
   address: {
     "@type": "PostalAddress",
     streetAddress: "Calle 44A # 58-21",

@@ -50,7 +50,9 @@ export function Ubicacion() {
           <ul className="space-y-4 text-lg">
             <li className="flex gap-3">
               <IconPin className="mt-1 size-6 shrink-0 text-naranja" />
-              <span>{NEGOCIO.direccion}</span>
+              <a href={NEGOCIO.mapsUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+                {NEGOCIO.direccion}
+              </a>
             </li>
             <li className="flex gap-3">
               <IconReloj className="mt-1 size-6 shrink-0 text-naranja" />
@@ -109,7 +111,9 @@ export function Pie() {
           </div>
         </div>
         <p className="text-sm">
-          {NEGOCIO.direccion}
+          <a href={NEGOCIO.mapsUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-white hover:underline">
+            {NEGOCIO.direccion}
+          </a>
           <br />
           WhatsApp {NEGOCIO.whatsappVisible} · {NEGOCIO.atencion}
         </p>
